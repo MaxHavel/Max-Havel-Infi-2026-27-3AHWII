@@ -61,19 +61,10 @@ bestell_nr ──→ plz (FK)
 
 **Prisma:**
 
-```prisma
-model Plz {
-  plz          String       @id
-  ort          String
-  bestellungen Bestellung[]
-}
-model Bestellung {
-  bestellNr Int    @id @map("bestell_nr")
-  kunde     String
-  plz       String
-  plzRef    Plz    @relation(fields: [plz], references: [plz])
-}
-```
+Die Schemata liegen als echte Dateien vor: `prisma/schema.prisma`
+(Modell `Plz` mit `Bestellung[]`, Modell `Bestellung` mit `plzRef`-Relation
+auf `Plz`) und die Migration in
+`prisma/migrations/20261016120000_plz_bestellung/migration.sql`.
 
 → `Wien` steht nur 1x in `plz`, `bestellung` verweist per FK. Alle 3 Anomalien behoben.
 

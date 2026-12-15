@@ -1,0 +1,26 @@
+// Prisma-Schema für den Zusatz der Normalformen-Aufgabe (3NF, plz/Bestellung).
+// Entspricht dem Schnipsel in abgabe-KM5-02.md, ist jetzt als echte Datei
+// mit Migration versioniert (siehe prisma/migrations/).
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  runtime  = "deno"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// 3NF-Fix: ort hängt nur von plz ab.
+model Plz {
+  plz          String       @id
+  ort          String
+  bestellungen Bestellung[]
+}
+
+model Bestellung {
+  bestellNr Int    @id @map("bestell_nr")
+  kunde     String
+  plz       String
+  plzRef    Plz    @relation(fields: [plz], references: [plz])
+}

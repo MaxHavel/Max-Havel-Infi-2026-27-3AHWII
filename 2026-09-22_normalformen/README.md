@@ -138,3 +138,10 @@ export const prisma = new PrismaClient({ adapter });
 - **Import-Pfade:** Der generierte Client liegt in `generated/prisma/` — relative Imports brauchen unter Deno zwingend die `.ts`-Endung.
 - **IDE:** Nach `prisma generate` ggf. Deno Language Server neu starten (Cmd/Ctrl+Shift+P → "Deno: Restart Language Server"), damit die Typen frisch sind.
 - **Repo-Konvention:** Laut AGENTS.md nutzt das Repo sonst `node:sqlite` — Prisma via `npm:`-Specifier ist aber der offiziell unterstützte Weg unter Deno 2 und hier bewusst gewählt.
+
+## Abgaben dieses Projekts (KM5-01 Ergänzung)
+
+- `abgabe-2-vorhersage.md` — Vorhersagen vor dem Ausführen (Top-Künstler,
+  COUNT(*) vs. COUNT(label_id), Songs pro Playlist via `_count`).
+- `abgabe-2-konsolenzeilen.txt` — die fünf Konsolenzeilen
+  (`deno task seed` + `deno task demo`).

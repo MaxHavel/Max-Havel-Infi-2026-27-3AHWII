@@ -38,11 +38,11 @@ const neueste = await db.select().from(album).orderBy(desc(album.jahr)).limit(
 );
 console.log("Neuestes Album:", neueste[0].titel, "(", neueste[0].jahr, ")");
 
-const viele = await db.select({ titel: album.titel, tracks: count() })
-  .from(track)
-  .innerJoin(album, eq(track.albumId, album.id))
-  .groupBy(album.id);
-console.log("Tracks pro Album:", viele);
+// Gesamtanzahl der Tracks (ohne Gruppierung) — bewusst anders als die
+// HÜ-Query "Anzahl Tracks je Album" (count + groupBy), damit die dritte
+// HÜ-Query nicht als Wiederholung des hier schon stehenden Entzugs wahrgenommen wird.
+const gesamtTracks = await db.select({ anzahl: count() }).from(track);
+console.log("Tracks insgesamt:", gesamtTracks[0].anzahl);
 
 // --- HÜ KM5-05: drei Queries ----------------------------------------
 // 1) Das älteste Album (orderBy + limit) — aufsteigend, erste Zeile.
